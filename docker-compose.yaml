@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-Univention-Proprietary
+# SPDX-FileCopyrightText: 2024 Univention GmbH
+
+---
+
+services:
+  import:
+    image: gitregistry.knut.univention.de/univention/customers/dataport/upx/container-udm-rest/udm-rest-api-python-client:0.10.0
+    # FIXME: remove once arm64 packages are available
+    platform: "linux/amd64"
+    working_dir: /app
+    entrypoint: ./import.py
+    volumes:
+      - type: bind
+        source: data/
+        target: /app/data
+        read_only: true
+      - type: bind
+        source: ./02_import.py
+        target: /app/import.py
+        read_only: true
