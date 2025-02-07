@@ -11,11 +11,5 @@ services:
     working_dir: /app
     entrypoint: ./import.py
     volumes:
-      - type: bind
-        source: data/
-        target: /app/data
-        read_only: true
-      - type: bind
-        source: ./02_import.py
-        target: /app/import.py
-        read_only: true
+      - ./data:/app/data:ro,z
+      - ./02_import.py:/app/import.py:ro,z
