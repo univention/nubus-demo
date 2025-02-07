@@ -21,7 +21,7 @@ Run the importer:
 It needs the UDM-REST-API Python client, therefore running is easiest with the
 accompanying Docker image using `docker-compose`:
 ```bash
-docker compose run --rm import --user cn=admin --pass $PASSWORD https://$NUBUS_HOSTNAME/univention/udm
+docker compose run --rm import --user admin --pass $PASSWORD https://$NUBUS_HOSTNAME/univention/udm
 ```
 - Replace `$NUBUS_HOSTNAME` with the hostname of your Nubus instance.
 - Replace `$PASSWORD` with the LDAP password. \
