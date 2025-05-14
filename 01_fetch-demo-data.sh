@@ -10,7 +10,7 @@
 OUTPUT_DIR=data
 # Go to: https://git.knut.univention.de/univention/ucs/-/tree/5.2-0/test/univention-demo-configuration/data
 # In the top right, click on "Code" -> Under "Download this directory" copy the link to the "tar.bz2" file.
-DEMO_DATA_URL="https://git.knut.univention.de/univention/ucs/-/archive/5.2-0/ucs-5.2-0.tar.bz2?path=test/univention-demo-configuration/data"
+DEMO_DATA_URL="https://git.knut.univention.de/univention/dev/ucs/-/archive/5.2-0/ucs-5.2-0.tar.bz2?path=test/univention-demo-configuration/data"
 
 # Create output directory if it doesn't exist
 [ ! -d "${OUTPUT_DIR}" ] && mkdir "${OUTPUT_DIR}"
