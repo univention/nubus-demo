@@ -5,7 +5,7 @@
 
 services:
   import:
-    image: gitregistry.knut.univention.de/univention/customers/dataport/upx/container-udm-rest/udm-rest-api-python-client:0.10.0
+    image: artifacts.software-univention.de/nubus/images/udm-rest-api-python-client:0.34.1
     # FIXME: remove once arm64 packages are available
     platform: "linux/amd64"
     working_dir: /app
