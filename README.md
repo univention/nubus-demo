@@ -2,18 +2,17 @@
 
 Fill some data into a Nubus installation for demonstration purposes.
 
+**Please note:** This demo data and the import function are not currently being maintained with the product.
+
 ## Run
 
 ### Prepare
 
-First, run the script `01_fetch-demo-data.sh` to grab the necessary files from the
-UCS repository (list of usernames and profile photos):
+You can use it and adapt it to your needs, but we cannot offer support.
 
-```bash
-./01_fetch-demo-data.sh
-```
+The user data and profile pictures are in the `data/` subdirectory.
 
-This will create place the user data and profile pictures in the `data/` subdirectory.
+The origin of the demo data is [univention-demo-configuration/data/](https://github.com/univention/univention-corporate-server/tree/HEAD/test/univention-demo-configuration/data).
 
 For a **plain Nubus** without OX, please comment out the variables of the user attributes in `02_import.py`:
 
