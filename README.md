@@ -19,8 +19,9 @@ For a **plain Nubus** without OX, please comment out the variables of the user a
 ```bash
 #            isOxUser=True,
 #            oxContext=1,
-#            oxAccess="opendesk_standard",
+#            oxAccess="premium",
 ```
+(For **openDesk**, a change could be `oxAccess="opendesk_standard",`)
 
 ### Run with Docker
 
