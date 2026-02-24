@@ -140,10 +140,10 @@ def importRow(row: dict, image_dir: str, importer: Importer) -> None:
             # need to override the password policies here
             overridePWHistory=True,
             overridePWLength=True,
-            # openDesk / OX specific
+            # OX specific
             isOxUser=True,
             oxContext=1,
-            oxAccess="opendesk_standard",
+            oxAccess="premium",
         ),
     )
 
