@@ -42,6 +42,20 @@ docker compose run --rm import --user Administrator --pass $PASSWORD https://$NU
   kubectl get secret nubus-nubus-credentials --template='{{.data.administrator_password}}' | base64 -d
   ```
 
+### Run with Podman
+
+When using Podman instead Docker, use the same steps as above, just modify the `docker-compose.yaml` before:
+
+```bash
+yq -i ".services.import.network_mode = \"host\"" docker-compose.yaml
+```
+
+Then run the importer:
+
+```bash
+podman-compose run --rm import --user Administrator --pass $PASSWORD https://$NUBUS_HOSTNAME/univention/udm/
+```
+
 ## Lint
 
 After the first checkout, install the dependencies:
