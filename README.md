@@ -23,14 +23,17 @@ For a **plain Nubus** without OX, please comment out the variables of the user a
 ```
 (For **openDesk**, a change could be `oxAccess="opendesk_standard",`)
 
-### Run with Docker
+### Run with Docker Compose
 
 Run the importer:
 It needs the UDM-REST-API Python client, therefore running is easiest with the
 accompanying Docker image using `docker-compose`:
 
 ```bash
-docker compose run --rm import --user Administrator --pass $PASSWORD https://$NUBUS_HOSTNAME/univention/udm/
+docker compose run --rm import \
+  --user Administrator \
+  --pass $PASSWORD \
+  https://$NUBUS_HOSTNAME/univention/udm/
 ```
 
 - Replace `$NUBUS_HOSTNAME` with the hostname of your Nubus instance.
@@ -42,7 +45,7 @@ docker compose run --rm import --user Administrator --pass $PASSWORD https://$NU
   kubectl get secret nubus-nubus-credentials --template='{{.data.administrator_password}}' | base64 -d
   ```
 
-### Run with Podman
+### Run with Podman Compose
 
 When using Podman instead Docker, use the same steps as above, just modify the `docker-compose.yaml` before:
 
@@ -53,7 +56,28 @@ yq -i ".services.import.network_mode = \"host\"" docker-compose.yaml
 Then run the importer:
 
 ```bash
-podman-compose run --rm import --user Administrator --pass $PASSWORD https://$NUBUS_HOSTNAME/univention/udm/
+podman-compose run --rm import \
+  --user Administrator \
+  --pass $PASSWORD \
+  https://$NUBUS_HOSTNAME/univention/udm/
+```
+
+### Run with Podman
+
+When `podman-compose` is not available, it is also possible to import the demo accounts with `podman`:
+
+```bash
+podman run --rm -it \
+  --name import \
+  --platform linux/amd64 \
+  -w /app \
+  --entrypoint ./import.py \
+  -v ./data:/app/data:ro,z \
+  -v ./02_import.py:/app/import.py:ro,z \
+  artifacts.software-univention.de/nubus/images/udm-rest-api-python-client:0.45.1 \
+  --user Administrator \
+  --pass $PASSWORD \
+  https://$NUBUS_HOSTNAME/univention/udm/
 ```
 
 ## Lint
