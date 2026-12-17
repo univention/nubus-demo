@@ -42,7 +42,7 @@ docker compose run --rm import \
 
 - Replace `$PASSWORD` with the LDAP password. \
   You could retrieve the password e.g. like this:
-  
+
   ```bash
   kubectl get secret nubus-nubus-credentials --template='{{.data.administrator_password}}' | base64 -d
   ```

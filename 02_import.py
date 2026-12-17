@@ -22,7 +22,7 @@ FIELDS = (
 ).split()
 
 # Default password for users
-USER_PASSWORD="univention"
+USER_PASSWORD = "univention"
 
 
 class Importer:
