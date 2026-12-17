@@ -1,0 +1,33 @@
+version = 1
+SPDX-PackageName = "Nubus Demo"
+SPDX-PackageSupplier = "Univention GmbH <packages@univention.de>"
+SPDX-PackageDownloadLocation = "https://git.knut.univention.de/univention/dev/nubus-for-k8s/demo"
+
+[[annotations]]
+path = [
+  "data/data.csv",
+  "02_import.py",
+  "docker-compose.yaml",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2024-2026 Univention GmbH"
+SPDX-License-Identifier = "AGPL-3.0-only OR LicenseRef-Univention-Proprietary"
+
+[[annotations]]
+path = [
+  ".gitignore",
+  "README.md",
+  "pyproject.toml",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2024-2026 Univention GmbH"
+SPDX-License-Identifier = "CC0-1.0"
+
+# Demo user avatars: created in December 2026 by Univention
+# with ChatGPT (OpenAI) image generation and dedicated to the
+# public domain. They depict fictional people. See README.md, "Profile pictures".
+[[annotations]]
+path = "data/images/**.jpg"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Univention GmbH"
+SPDX-License-Identifier = "CC0-1.0"
