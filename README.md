@@ -13,6 +13,8 @@ You can use it and adapt it to your needs, but we cannot offer support.
 The user data and profile pictures are in the `data/` subdirectory.
 
 The origin of the demo data is [univention-demo-configuration/data/](https://github.com/univention/univention-corporate-server/tree/HEAD/test/univention-demo-configuration/data).
+Profile pictures are looked up as `data/images/<firstname>.<lastname>.jpg` (lower case, UTF-8 file names);
+users without a matching file are created without a picture.
 
 For a **plain Nubus** without OX, please comment out the variables of the user attributes in `02_import.py`:
 
@@ -79,6 +81,19 @@ podman run --rm -it \
   --pass $PASSWORD \
   https://$NUBUS_HOSTNAME/univention/udm/
 ```
+
+## Profile pictures
+
+The profile pictures in `data/images/` were created in December 2026 by Univention
+with ChatGPT (OpenAI) image generation. Under OpenAI's terms of use, the output is owned by the account holder,
+who dedicates it to the public domain under [CC0 1.0 Universal](LICENSES/CC0-1.0.txt) (SPDX: `CC0-1.0`).
+The style reference was Univention's own CC0 avatar set. No photographs, stock images, templates or other
+third-party material were used as input. The avatars depict fictional people, not real persons.
+
+## License
+
+This repository follows the [REUSE specification](https://reuse.software/). License texts are in `LICENSES/`,
+file annotations in `REUSE.toml` and the SPDX headers of the individual files. Check compliance with `reuse lint`.
 
 ## Lint
 
